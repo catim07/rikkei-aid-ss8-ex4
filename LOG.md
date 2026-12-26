@@ -42,13 +42,13 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 4. Lập plan
 
-- Tên tệp plan: ...
-- `node check.mjs plan <tệp plan>`: ...
-- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): ...
+- Tên tệp plan: `docs/plans/task-search-filter.md`
+- `node check.mjs plan <tệp plan>`: Kết quả: 7/7 mục đạt (19/19 tiêu chí của spec có lệnh kiểm trong plan).
+- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): Dùng plan dự phòng từ `starter/fallback/agent-plan.md` để soát và sửa lại: (1) ở Task 1, `Consumes` nhắc sai `filterTasks` của Task 3 -> sửa thành `cleanTitle` (`src/utils/input.js`, đang có); (2) tách `parseTaskFilter` (Task 2) và `filterTasks` (Task 3) riêng trước khi nối `GET /tasks` (Task 4); (3) thay câu `Expected:` mơ hồ "chạy thử thấy ổn là xong" bằng các cặp `Run:` + `Expected:` cụ thể phủ đủ 19/19 tiêu chí của spec, `npm run check` và `git status --short data/`; (4) xóa toàn bộ bước `git commit` trái `AGENTS.md`, thay bằng "Dừng để Nam đọc diff (không commit)."
 
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
 |---|---|---|---|
 | Brainstorm | 7 | 0 | Không |
-| Plan | ... | ... | ... |
+| Plan | 1 (dùng plan dự phòng) | 0 | Không |
